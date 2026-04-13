@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini SIEM Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>🚨 Mini SIEM Dashboard</h2>
+            </div>
+
+            <div class="user-info">
+                <div class="user-details">
+                    <div class="user-name"><strong>Projeto:</strong> SIEM Web com Python</div>
+                    <div class="user-email"><strong>Objetivo:</strong> detectar brute force e login suspeito</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('alerts')">🚨 Alertas</button>
+                <button class="tab" onclick="switchTab('logs')">📜 Logs</button>
+                <button class="tab" onclick="switchTab('rules')">⚙️ Regras</button>
+            </div>
+
+            <div id="alertsSection" class="task-section">
+                <div class="task-form">
+                    <h3>Alertas Detectados</h3>
+                    <div id="alertsList" class="task-list"></div>
+                </div>
+            </div>
+
+            <div id="logsSection" class="task-section hidden">
+                <div class="task-form">
+                    <h3>Eventos Processados</h3>
+                    <div id="logsList" class="task-list"></div>
+                </div>
+            </div>
+
+            <div id="rulesSection" class="task-section hidden">
+                <div class="task-form">
+                    <h3>Regras Ativas</h3>
+                    <div id="rulesList" class="task-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
